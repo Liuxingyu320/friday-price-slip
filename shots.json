@@ -1,0 +1,6 @@
+[
+  { "file": "1-catalogue.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered-calculator.jpg", "path": "#/deal/beats-solo-4", "viewport": { "width": 1280, "height": 900 }, "filters": { "search": "Beats", "category": "Audio" }, "clipped": ["beats-solo-4"], "giftCreditPercent": 50 },
+  { "file": "3-phone-calculator.jpg", "path": "#/deal/airpods-pro-3", "viewport": { "width": 390, "height": 844 }, "giftCreditPercent": 50 },
+  { "file": "4-phone-pocket.jpg", "path": "#/pocket", "viewport": { "width": 390, "height": 844 }, "clipped": ["airpods-pro-3", "macbook-air-m5-midnight", "typingmind-premium", "purevoltage-bolt-16", "switch-2-mario-kart", "sony-wh-1000xm6"] }
+]

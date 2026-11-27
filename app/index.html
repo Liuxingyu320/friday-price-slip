@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c4338">
+  <meta name="description" content="Compare checked Black Friday prices, work out the value of a gift card, and clip price slips for later.">
+  <title>Friday Price Slip · Black Friday deals</title>
+  <link rel="preload" as="image" type="image/png" href="assets/mark.png">
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="prices.js"></script>
+  <script defer src="pocket.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="receipt.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to products</a>
+  <div class="page">
+    <header class="masthead">
+      <div class="edition"><span>Black Friday <b>2026</b></span><span>U.S. edition <i>/</i> USD</span></div>
+      <div class="mast-row">
+        <a id="home" class="wordmark" href="#/" aria-label="Friday Price Slip, all products">
+          <img class="register-art" src="assets/register.webp" alt="" width="142" height="103">
+          <span>Friday Price <em>Slip</em></span>
+        </a>
+        <button id="pocket" class="pocket-button" type="button" aria-pressed="false">
+          <span class="pocket-icon" aria-hidden="true"></span><span id="pocket-label">Slip pocket</span><b id="pocket-count">0</b>
+        </button>
+      </div>
+    </header>
+    <main id="catalogue">
+      <form id="filters" role="search" aria-label="Find Black Friday prices">
+        <label class="search-field">
+          <span class="magnifier" aria-hidden="true"></span><span class="visually-hidden">Search by product or model</span>
+          <input id="search" type="search" placeholder="Search products or model numbers" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="select-field"><span class="field-label">Category</span><select id="category"><option value="">All categories</option></select></label>
+        <label class="select-field"><span class="field-label">Store</span><select id="merchant"><option value="">All stores</option></select></label>
+        <label class="select-field"><span class="field-label">Discount</span><select id="discount">
+          <option value="">Any discount</option><option value="10">10%+ off</option><option value="20">20%+ off</option>
+          <option value="30">30%+ off</option><option value="40">40%+ off</option><option value="50">50%+ off</option>
+        </select></label>
+      </form>
+      <div class="columns">
+        <section class="index" id="results" aria-labelledby="index-heading" tabindex="-1">
+          <div class="index-tools">
+            <div class="index-count"><h1 id="index-heading" tabindex="-1">Product index</h1><span id="count" role="status"></span></div>
+            <div class="index-actions"><button type="button" class="multi-filter" id="multi" aria-pressed="false" title="Models checked at two or more stores">2+ stores</button>
+              <label class="order"><span class="visually-hidden">Sort products</span><select id="sort">
+                <option value="featured">Featured</option><option value="price">Lowest charge</option><option value="saving">Biggest discount</option><option value="stores">Most stores</option>
+              </select></label>
+            </div>
+          </div>
+          <div id="active-filters" class="active-filters" hidden></div>
+          <ul class="products" id="products" aria-label="Matching products"></ul>
+          <div id="empty" class="empty" hidden>
+            <h2 id="empty-title"></h2><p id="empty-copy"></p><button type="button" id="empty-action" class="plain-button"></button>
+          </div>
+        </section>
+        <section class="slip-column" aria-label="Selected product price slip" id="slip-column">
+          <a id="back" class="back" href="#/">← All products</a><div id="slip"></div>
+        </section>
+      </div>
+      <noscript>Turn on JavaScript to search this offline price catalogue.</noscript>
+    </main>
+    <footer class="site-footer"><span>Friday Price <em>Slip</em></span><span>US online prices · Before tax and shipping</span></footer>
+    <div id="notice" class="notice" role="status"></div>
+  </div>
+  <template id="index-row-template">
+    <li><a class="product-row">
+      <span class="art-tile"><span class="art" aria-hidden="true"></span><span class="clip-flag" hidden><span class="visually-hidden">Clipped</span></span></span>
+      <span class="row-body">
+        <span class="row-top"><strong class="product-name"></strong><strong class="row-price"></strong></span>
+        <span class="row-middle"><span class="row-shop"><span class="row-stores"></span><span class="store-count"></span></span><span class="reference"></span></span>
+        <span class="row-bottom"><span class="verified-time">Checked <time></time></span><span class="discount-tag"></span></span>
+      </span>
+    </a></li>
+  </template>
+  <template id="receipt-template">
+    <article class="receipt">
+      <div class="ticket-bar"><span>Price slip <i>/</i> <span class="slip-category"></span></span>
+        <button id="clip" class="clip" type="button"><span aria-hidden="true"></span> <span class="clip-label"></span></button>
+      </div>
+      <div class="receipt-main">
+        <h2 tabindex="-1" id="slip-title"></h2><p class="variant"></p>
+        <div class="lead-price"><div class="lead-copy"><span class="price-label"></span><b class="big-price"></b><p></p></div>
+          <div class="plate"><span class="art" aria-hidden="true"></span></div></div>
+        <div class="offer-table"><div class="offer-head" aria-hidden="true"><span>Store</span><span>Cash price</span><span class="difference-title">Vs. lowest</span><i></i></div>
+          <ul class="offers" aria-label="Merchant cash prices, lowest first"></ul></div>
+        <p class="billing-terms" hidden></p>
+        <p class="published-source" hidden>Price reported by <a target="_blank" rel="noopener noreferrer"></a>.</p>
+        <button type="button" class="all-offers" data-clear="prices" hidden></button>
+        <details class="gift-tool"><summary>Gift card calculator <span></span></summary>
+          <div class="gift-body"><label for="gift-range">How much of the card will you use? <output id="gift-value" for="gift-range"></output></label>
+            <input type="range" id="gift-range" min="0" max="100" step="5" value="100">
+            <div class="gift-result" id="gift-result" role="status" aria-atomic="true"><span>Effective cost</span><strong></strong><small></small></div>
+            <a class="terms-link" href="https://www.apple.com/shop/gifts/black-friday-event/terms-conditions" target="_blank" rel="noopener noreferrer">Gift card terms ↗</a>
+          </div></details>
+        <details class="evidence"><summary>Price notes &amp; sources</summary><div class="evidence-body">
+          <p class="price-note"></p><p>Model or SKU <b class="model-code"></b></p><ul class="sources" aria-label="Source for each store quote"></ul>
+        </div></details>
+        <div class="receipt-foot"><span class="checked-stamp">Checked</span><div><time></time><small>US prices before tax and shipping</small></div></div>
+      </div>
+    </article>
+  </template>
+  <template id="offer-row-template">
+    <li><a class="offer-link" target="_blank" rel="noopener noreferrer">
+      <span class="offer-shop"></span><span class="offer-numbers"><b></b><span></span></span>
+      <span class="difference"></span><span class="out-arrow" aria-hidden="true">↗</span><span class="visually-hidden"></span>
+    </a></li>
+  </template>
+  <template id="source-quote-template">
+    <li><div class="source-head"><a target="_blank" rel="noopener noreferrer"></a><time></time></div>
+      <dl class="source-amounts">
+        <div><dt>Cash price</dt><dd class="source-cash"></dd></div>
+        <div><dt class="reference-label">Reference price</dt><dd class="source-reference"></dd></div>
+        <div><dt>Cash saving</dt><dd class="source-saving"></dd></div>
+        <div class="source-card"><dt>Gift card</dt><dd></dd></div>
+      </dl>
+    </li>
+  </template>
+</body>
+</html>

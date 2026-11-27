@@ -10,7 +10,7 @@ window.FRIDAY_PRODUCTS = (() => {
     Amazon: 'https://www.amazon.com', Dell: 'https://www.dell.com', 'TechSpot Store': 'https://store.techspot.com',
     PureVoltage: 'https://purevoltage.com', RackNerd: 'https://www.racknerd.com', CometVPS: 'https://cometvps.com',
     TypingMind: 'https://www.typingmind.com', ElevenLabs: 'https://elevenlabs.io', MindPal: 'https://mindpal.space',
-    'PDF Pals': 'https://pdfpals.com', Carry: 'https://carry.md'
+    'PDF Pals': 'https://pdfpals.com', Carry: 'https://carry.md', Adobe: 'https://www.adobe.com'
   };
   function quote(store, price, reference, basis, path, checked, gift = 0) {
     return { store, price, reference, basis, url: origins[store] + path, checked, gift };
@@ -185,6 +185,18 @@ window.FRIDAY_PRODUCTS = (() => {
       variant: 'macOS · Four Macs · Lifetime updates', code: 'Lifetime license', license: true,
       terms: 'One payment for four Macs, including future updates. The lifetime promotion runs through Dec 1.',
       offers: [quote('PDF Pals', 14900, 24900, 'Regular', '/buy', '2026-11-27T22:43:06Z')]
+    },
+    {
+      id: 'adobe-firefly-pro-monthly', name: 'Adobe Firefly Pro', category: 'Software', art: 'software',
+      variant: 'Individual · Monthly plan · First six months', code: 'Firefly Pro monthly', billing: 'month',
+      terms: 'First-time eligible subscribers pay $9.99 a month for six months, then $19.99 a month. Offer ends Dec 6. The annual commitment has separate pricing.',
+      offers: [quote('Adobe', 999, 1999, 'Monthly renewal', '/offer-terms/ff-special-offer.html', '2026-11-27T23:04:55Z')]
+    },
+    {
+      id: 'adobe-firefly-pro-plus-monthly', name: 'Adobe Firefly Pro Plus', category: 'Software', art: 'software',
+      variant: 'Individual · Monthly plan · First six months', code: 'Firefly Pro Plus monthly', billing: 'month',
+      terms: 'First-time eligible subscribers pay $19.99 a month for six months, then $49.99 a month. Offer ends Dec 6. The annual commitment has separate pricing.',
+      offers: [quote('Adobe', 1999, 4999, 'Monthly renewal', '/offer-terms/ff-special-offer.html', '2026-11-27T23:04:55Z')]
     },
     {
       id: 'carry-lifetime', name: 'Carry Lifetime', category: 'Software', art: 'software',
